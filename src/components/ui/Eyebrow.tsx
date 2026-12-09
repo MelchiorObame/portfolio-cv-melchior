@@ -1,4 +1,6 @@
-import type { IconType } from 'react-icons'
+import type { ComponentType } from 'react'
+
+type IconType = ComponentType<{ className?: string; size?: number | string }>
 
 interface EyebrowProps {
   icon: IconType

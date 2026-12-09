@@ -8,6 +8,7 @@ const CVModal = lazy(() => import('../ui/CVModal').then((m) => ({ default: m.CVM
 
 const navLinks = [
   { href: '#about', label: 'À propos' },
+  { href: '#expertise', label: 'Expertise' },
   { href: '#xp', label: 'Expérience' },
   { href: '#projects', label: 'Projets' },
   { href: '#skills', label: 'Stack' },

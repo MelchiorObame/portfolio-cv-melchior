@@ -7,6 +7,7 @@ import { Footer } from './components/layout/Footer'
 import { Hero } from './components/sections/Hero'
 
 const About        = lazy(() => import('./components/sections/About').then(m => ({ default: m.About })))
+const CoreExpertise = lazy(() => import('./components/sections/CoreExpertise').then(m => ({ default: m.CoreExpertise })))
 const Experience   = lazy(() => import('./components/sections/Experience').then(m => ({ default: m.Experience })))
 const Projects     = lazy(() => import('./components/sections/Projects').then(m => ({ default: m.Projects })))
 const Skills       = lazy(() => import('./components/sections/Skills').then(m => ({ default: m.Skills })))
@@ -27,6 +28,7 @@ export default function App() {
         <Hero />
         <Suspense fallback={null}>
           <About />
+          <CoreExpertise />
           <Experience />
           <Projects />
           <Skills />
