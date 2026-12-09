@@ -30,9 +30,8 @@ export function Skills() {
                     <span
                       key={skill.name}
                       className={cn(
-                        'skill-chip font-sans text-sm px-4 py-2 border rounded-full transition-all duration-300 cursor-default',
-                        'hover:-translate-y-0.5 hover:bg-ink hover:text-[var(--bg)] hover:border-ink',
-                        skill.highlight
+                        'skill-chip font-sans text-sm px-4 py-2 border rounded-full',
+                                        skill.highlight
                           ? 'bg-accent text-accent-ink border-accent'
                           : 'bg-card border-[var(--line)]',
                       )}

@@ -20,7 +20,7 @@ export function Certifications() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {certifications.map((cert, i) => (
             <RevealWrapper key={cert.id} delay={i * 0.12}>
-              <div className="cert-card relative flex flex-col gap-4 p-8 border border-[var(--line)] rounded-card bg-card min-h-[280px] overflow-hidden transition-all duration-350 hover:-translate-y-1.5 hover:border-accent">
+              <div className="cert-card relative flex flex-col gap-4 p-8 border border-[var(--line)] rounded-card bg-card min-h-[280px] overflow-hidden">
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center font-mono text-[22px] font-semibold text-accent border-[1.5px]"
                   style={{

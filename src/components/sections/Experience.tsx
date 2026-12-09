@@ -11,7 +11,7 @@ function CompanyLogo({ logo, company }: { logo?: string; company: string }) {
     <img
       src={logo}
       alt={company}
-      className="xp-logo h-7 w-auto max-w-[80px] object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+      className="xp-logo h-7 w-auto max-w-[80px] object-contain"
     />
   )
 }
@@ -19,14 +19,14 @@ function CompanyLogo({ logo, company }: { logo?: string; company: string }) {
 function SubEntry({ job, isLast }: { job: ExperienceType; isLast: boolean }) {
   return (
     <RevealWrapper>
-      <div className="group grid grid-cols-1 md:grid-cols-[140px_1fr] gap-2 md:gap-8 py-6 relative">
+      <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-2 md:gap-8 py-6 relative">
         {/* sub vertical bar — hidden on last entry */}
         {!isLast && (
           <div className="hidden md:block absolute left-[-28px] top-[34px] bottom-0 w-px bg-gradient-to-b from-accent/50 to-accent/10" />
         )}
         {/* sub-dot */}
         <div
-          className="hidden md:block absolute left-[-33px] top-[26px] w-2.5 h-2.5 rounded-full border-2 border-accent bg-[var(--bg)] z-10 transition-all duration-300 group-hover:bg-accent"
+          className="hidden md:block absolute left-[-33px] top-[26px] w-2.5 h-2.5 rounded-full border-2 border-accent bg-[var(--bg)] z-10"
           style={{ boxShadow: '0 0 8px var(--accent)' }}
         />
 
@@ -36,7 +36,7 @@ function SubEntry({ job, isLast }: { job: ExperienceType; isLast: boolean }) {
           <span className="text-ink-3">{job.duration}</span>
         </div>
 
-        <div className="transition-transform duration-300 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:translate-x-1.5">
+        <div>
           <div className="flex items-center gap-3 mb-1">
             <CompanyLogo logo={job.logo} company={job.company} />
             <h4 className="font-display italic text-[clamp(20px,2vw,28px)] leading-none tracking-[-0.015em]">
@@ -78,18 +78,18 @@ function TopEntry({ job, isFirst }: { job: ExperienceType; isFirst: boolean }) {
       <div className="relative">
         {/* Timeline dot */}
         <div
-          className="hidden md:block absolute left-[172px] top-[34px] w-4 h-4 rounded-full bg-accent z-10 transition-all duration-300"
+          className="hidden md:block absolute left-[172px] top-[34px] w-4 h-4 rounded-full bg-accent z-10"
           style={{ boxShadow: `0 0 ${isFirst ? 18 : 10}px var(--accent), 0 0 ${isFirst ? 36 : 20}px color-mix(in oklab, var(--accent) 40%, transparent)` }}
         />
 
-        <div className={`group grid grid-cols-1 md:grid-cols-[180px_1fr] gap-3 md:gap-12 pt-9 pb-${hasChildren ? '4' : '9'}`}>
+        <div className={`grid grid-cols-1 md:grid-cols-[180px_1fr] gap-3 md:gap-12 pt-9 pb-${hasChildren ? '4' : '9'}`}>
           <div className="font-mono text-xs text-ink-3 tracking-[0.04em] pt-1.5 md:pr-8">
             {job.period}
             <br />
             <span>{job.duration}</span>
           </div>
 
-          <div className="transition-transform duration-400 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:translate-x-2">
+          <div>
             {/* Company header */}
             <div className="flex items-center gap-4 mb-1.5">
               <CompanyLogo logo={job.logo} company={job.company} />

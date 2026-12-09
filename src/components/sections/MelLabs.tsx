@@ -9,12 +9,10 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
-import { FiGithub } from 'react-icons/fi'
 import { RevealWrapper } from '../ui/RevealWrapper'
 import { Eyebrow } from '../ui/Eyebrow'
 
 const SITE_URL = 'https://mellabs-ai-learning.vercel.app/'
-const REPO_URL = 'https://github.com/MelchiorObame/mellabs-ai-learning'
 
 interface Item {
   title: string
@@ -83,8 +81,8 @@ export function MelLabs() {
           {items.map(({ title, desc, icon: Icon }, i) => (
             <li key={title} className="flex">
               <RevealWrapper delay={(i % 3) * 0.08} className="flex w-full">
-                <article className="group flex w-full flex-col gap-4 rounded-[var(--radius)] border border-[var(--line)] bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-ink">
+                <article className="flex w-full flex-col gap-4 rounded-[var(--radius)] border border-[var(--line)] bg-card p-6">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-accent">
                     <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <h3 className="font-display italic text-[24px] leading-[1.15] font-normal">
@@ -111,15 +109,6 @@ export function MelLabs() {
                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
-            </a>
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-5 py-3 text-[14px] font-medium text-ink-2 transition-colors duration-200 hover:border-accent hover:text-accent"
-            >
-              <FiGithub size={15} aria-hidden="true" />
-              Code source
             </a>
             <span className="font-mono text-[12px] text-ink-3 sm:ml-3">
               + {extras.join(' · ')}

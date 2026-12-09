@@ -265,24 +265,6 @@
     transform: rotate(-6deg) translateX(-2px);
   }
 
-  /* ——— cert top bar ——— */
-  .cert-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-    border-radius: var(--radius) var(--radius) 0 0;
-  }
-  .cert-card:hover::before {
-    transform: scaleX(1);
-  }
-
   /* ——— link row hover overlay ——— */
   .link-row {
     position: relative;

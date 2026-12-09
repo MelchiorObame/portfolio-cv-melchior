@@ -22,7 +22,7 @@ export function Passions() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
           {passions.map((p, i) => (
             <RevealWrapper key={p.id} delay={i * 0.12} className="h-full">
-              <div className="h-full rounded-card overflow-hidden border border-[var(--line)] bg-card flex flex-col transition-transform duration-350 hover:-translate-y-1.5">
+              <div className="h-full rounded-card overflow-hidden border border-[var(--line)] bg-card flex flex-col">
                 <div
                   className={cn(
                     'aspect-square overflow-hidden',

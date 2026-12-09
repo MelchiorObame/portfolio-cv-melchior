@@ -37,7 +37,7 @@ export const experience: Experience[] = [
     via: null,
     location: 'Paris',
     desc: 'Missions de conseil AI/ML en environnements grands comptes — de la conception à l\'industrialisation en production.',
-    tags: ['Consulting', 'GenAI', 'MLOps', 'AWS'],
+    tags: ['Consulting', 'GenAI', 'MLOps', 'AWS', 'Snowflake'],
     children: [
       {
         id: 'cnp',
@@ -64,7 +64,7 @@ export const experience: Experience[] = [
         period: 'jan 2026 — mars 2026',
         duration: '3 mois',
         company: 'Ubisoft × AWS',
-        logo: 'https://icon-icons.com/download-file?file=https%3A%2F%2Fimages.icon-icons.com%2F2845%2FPNG%2F256%2Fubisoft_logo_icon_181393.png&id=181393&pack_or_individual=pack',
+        logo: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/7a1d8c04-ccbd-4820-ba29-480cddf0b445/d4ieb3e-893e7958-b82a-45d0-85e0-ac32eead859f.png",
         role: 'Gen AI Engineer',
         via: 'collaboration stratégique',
         location: 'Remote',
