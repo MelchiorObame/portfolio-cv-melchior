@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { wordVariant } from '../../lib/motionVariants'
 import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../lib/utils'
@@ -18,15 +18,15 @@ function processNode(node: React.ReactNode, noAnim: boolean): React.ReactNode {
       if (/^\s+$/.test(part)) return part
       const idx = wordIndex++
       return (
-        <motion.span
+        <m.span
           key={idx}
           className="inline-block"
           variants={wordVariant}
           custom={idx}
-          style={{ display: 'inline-block', willChange: 'transform, opacity' }}
+          style={{ display: 'inline-block', }}
         >
           {part}
-        </motion.span>
+        </m.span>
       )
     })
   }
@@ -51,13 +51,13 @@ export function WordReveal({ children, className, as: Tag = 'h2' }: WordRevealPr
   const processed = React.Children.map(children, (child) => processNode(child, noAnim))
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={noAnim ? 'visible' : 'hidden'}
       animate={noAnim || inView ? 'visible' : 'hidden'}
       transition={{ staggerChildren: 0.04 }}
     >
       <Tag className={cn(className)}>{processed}</Tag>
-    </motion.div>
+    </m.div>
   )
 }

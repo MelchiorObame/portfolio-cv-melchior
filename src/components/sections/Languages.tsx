@@ -1,5 +1,5 @@
 import { FiGlobe } from 'react-icons/fi'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { RevealWrapper } from '../ui/RevealWrapper'
 import { Eyebrow } from '../ui/Eyebrow'
@@ -16,7 +16,7 @@ function LanguageBar({ percent }: { percent: number }) {
 
   return (
     <div ref={ref} className="h-1 bg-[var(--line)] rounded-full overflow-hidden">
-      <motion.div
+      <m.div
         className="h-full bg-accent rounded-full"
         variants={variant}
         initial={noAnim ? 'visible' : 'hidden'}

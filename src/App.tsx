@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { ThemeProvider } from './context/ThemeContext'
-import { CustomCursor } from './components/layout/CustomCursor'
+import { LazyMotion, domAnimation } from 'framer-motion'
 import { ScrollProgress } from './components/layout/ScrollProgress'
 import { Nav } from './components/layout/Nav'
 import { Footer } from './components/layout/Footer'
@@ -20,7 +20,7 @@ const TweaksPanel  = lazy(() => import('./components/dev/TweaksPanel').then(m =>
 export default function App() {
   return (
     <ThemeProvider>
-      <CustomCursor />
+    <LazyMotion features={domAnimation} strict>
       <ScrollProgress />
       <Nav />
       <main>
@@ -43,6 +43,7 @@ export default function App() {
           <TweaksPanel />
         </Suspense>
       )}
+    </LazyMotion>
     </ThemeProvider>
   )
 }

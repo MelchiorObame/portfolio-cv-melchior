@@ -1,5 +1,5 @@
 import { memo, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { fadeUp } from '../../lib/motionVariants'
 import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../lib/utils'
@@ -22,7 +22,7 @@ export const RevealWrapper = memo(function RevealWrapper({
   const { theme } = useTheme()
   const noAnim = theme.animations === 'none'
 
-  const MotionEl = motion[as as 'div'] as typeof motion.div
+  const MotionEl = m[as as 'div'] as typeof m.div
 
   return (
     <MotionEl

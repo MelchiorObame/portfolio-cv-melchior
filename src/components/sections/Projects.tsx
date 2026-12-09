@@ -28,7 +28,7 @@ function ProjectCard({ project, delay = 0 }: { project: Project; delay?: number 
       >
         {project.featured && (
           <div
-            className="absolute top-9 right-9 w-[280px] h-[280px] rounded-full opacity-90 blur-[2px] hidden md:block"
+            className="absolute top-9 right-9 w-[280px] h-[280px] rounded-full opacity-90 hidden md:block"
             style={{
               background:
                 'radial-gradient(circle at 30% 30%, var(--accent), transparent 65%), conic-gradient(from 0deg, #ff5a1f, #ffba49, #4e7c3a, #2c5e4f, #ff5a1f)',

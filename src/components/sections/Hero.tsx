@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { FiMail, FiPhone, FiLinkedin } from 'react-icons/fi'
 import { StatusPill } from '../ui/StatusPill'
 import { RevealWrapper } from '../ui/RevealWrapper'
@@ -102,14 +102,14 @@ export function Hero() {
                 </dl>
 
                 {/* Contact links — animated from right */}
-                <motion.ul
+                <m.ul
                   variants={listVariants}
                   initial="hidden"
                   animate="visible"
                   className="flex flex-col gap-3 sm:ml-auto sm:items-end"
                 >
                   {contactLinks.map(({ icon: Icon, label, href }) => (
-                    <motion.li key={href} variants={itemVariants}>
+                    <m.li key={href} variants={itemVariants}>
                       <a
                         href={href}
                         target={href.startsWith('http') ? '_blank' : undefined}
@@ -122,15 +122,15 @@ export function Hero() {
                           <Icon size={12} />
                         </span>
                       </a>
-                    </motion.li>
+                    </m.li>
                   ))}
-                </motion.ul>
+                </m.ul>
               </div>
             </RevealWrapper>
           </div>
 
           {/* Right — photo card */}
-          <motion.div
+          <m.div
             ref={photoRef}
             style={{ y: photoY }}
             className="relative aspect-[3/4] w-full max-w-[380px] ml-auto rounded-card overflow-hidden"
@@ -178,7 +178,7 @@ export function Hero() {
                 // portrait — glisse une photo
               </span>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

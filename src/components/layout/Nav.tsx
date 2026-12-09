@@ -1,9 +1,10 @@
-import { useState } from 'react'
-import { motion, useScroll, useTransform, useMotionTemplate } from 'framer-motion'
+import { lazy, Suspense, useState } from 'react'
+import { m, useScroll, useTransform, useMotionTemplate } from 'framer-motion'
 import { FiGithub } from 'react-icons/fi'
 import { useActiveSection } from '../../hooks/useActiveSection'
-import { CVModal } from '../ui/CVModal'
 import { cn } from '../../lib/utils'
+
+const CVModal = lazy(() => import('../ui/CVModal').then((m) => ({ default: m.CVModal })))
 
 const navLinks = [
   { href: '#about', label: 'À propos' },
@@ -18,6 +19,8 @@ const navLinks = [
 export function Nav() {
   const active = useActiveSection()
   const [cvOpen, setCvOpen] = useState(false)
+  const [cvMounted, setCvMounted] = useState(false)
+  const openCv = (v: boolean) => { if (v) setCvMounted(true); setCvOpen(v) }
   const { scrollY } = useScroll()
 
   const py         = useTransform(scrollY, [0, 60], [18, 12])
@@ -28,7 +31,7 @@ export function Nav() {
 
   return (
     <>
-      <motion.nav
+      <m.nav
         className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between gap-6 px-[clamp(20px,4vw,56px)]"
         style={{
           paddingTop: py,
@@ -38,7 +41,7 @@ export function Nav() {
         }}
       >
         {/* border-bottom via motion opacity */}
-        <motion.div
+        <m.div
           className="absolute inset-x-0 bottom-0 h-px bg-[var(--line)]"
           style={{ opacity: borderOp }}
         />
@@ -90,16 +93,20 @@ export function Nav() {
             <FiGithub size={16} />
           </a>
           <button
-            onClick={() => setCvOpen(true)}
+            onClick={() => openCv(true)}
             className="flex items-center gap-2 text-[13px] font-semibold px-[18px] py-2.5 rounded-full bg-ink text-[var(--bg)] hover:bg-accent hover:text-accent-ink transition-all duration-300 hover:-translate-y-0.5 group"
           >
             CV
             <span className="inline-block transition-transform duration-300 group-hover:rotate-[-45deg]">→</span>
           </button>
         </div>
-      </motion.nav>
+      </m.nav>
 
-      <CVModal open={cvOpen} onOpenChange={setCvOpen} />
+      {cvMounted && (
+        <Suspense fallback={null}>
+          <CVModal open={cvOpen} onOpenChange={openCv} />
+        </Suspense>
+      )}
     </>
   )
 }
