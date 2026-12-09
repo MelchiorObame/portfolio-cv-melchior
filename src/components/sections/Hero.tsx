@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { m, useScroll, useTransform } from 'framer-motion'
+import { m, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { FiMail, FiPhone, FiLinkedin, FiExternalLink } from 'react-icons/fi'
 import { StatusPill } from '../ui/StatusPill'
 import { RevealWrapper } from '../ui/RevealWrapper'
@@ -28,6 +28,32 @@ export function Hero() {
   const photoRef = useRef<HTMLDivElement>(null)
   const { scrollY } = useScroll()
   const photoY = useTransform(scrollY, [0, 600], [0, -60])
+
+  // Interactive tilt: card follows the pointer in 3D, with a moving glare.
+  const px = useMotionValue(0.5)
+  const py = useMotionValue(0.5)
+  const spring = { stiffness: 180, damping: 18, mass: 0.6 }
+  const rotateY = useSpring(useTransform(px, [0, 1], [-12, 12]), spring)
+  const rotateX = useSpring(useTransform(py, [0, 1], [10, -10]), spring)
+  const glareX = useTransform(px, [0, 1], [0, 100])
+  const glareY = useTransform(py, [0, 1], [0, 100])
+  const glare = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.28), transparent 55%)`
+  const scale = useSpring(1, spring)
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    px.set((e.clientX - r.left) / r.width)
+    py.set((e.clientY - r.top) / r.height)
+  }
+  const onPointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse') scale.set(1.03)
+  }
+  const onPointerLeave = () => {
+    px.set(0.5)
+    py.set(0.5)
+    scale.set(1)
+  }
 
   return (
     <section
@@ -68,7 +94,7 @@ export function Hero() {
           {/* Left — name + meta */}
           <div>
             <h1
-              className="font-display text-[clamp(72px,14vw,220px)] leading-[0.86] tracking-[-0.035em] [text-wrap:balance]"
+              className="font-display text-[clamp(52px,8.5vw,136px)] leading-[0.9] tracking-[-0.035em] [text-wrap:balance]"
             >
               <span className="block italic">Melchior</span>
               <span className="block font-sans font-semibold tracking-[-0.04em]">
@@ -86,8 +112,8 @@ export function Hero() {
             </RevealWrapper>
 
             <RevealWrapper delay={0.18}>
-              <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-8 sm:gap-12">
-                <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-4 font-mono text-xs text-ink-2 tracking-[0.04em]">
+              <div className="mt-10 max-w-[620px] border-t border-[var(--line)] pt-8 flex flex-col gap-8">
+                <dl className="grid grid-cols-[88px_1fr] items-baseline gap-x-5 gap-y-4 font-mono text-xs text-ink-2 tracking-[0.04em]">
                   <dt className="uppercase text-ink-3">Focus</dt>
                   <dd className="flex flex-wrap gap-1.5">
                     {['GenAI', 'Multi-Agent', 'MLOps', 'AWS'].map((t) => (
@@ -98,30 +124,28 @@ export function Hero() {
                   </dd>
                   <dt className="uppercase text-ink-3">Lieu</dt>
                   <dd className="text-ink">Paris, FR</dd>
-                  <dt className="uppercase text-ink-3">Année</dt>
-                  <dd className="text-ink">2026 — currently @ CNP Assurances</dd>
+                  <dt className="uppercase text-ink-3">Actuellement</dt>
+                  <dd className="text-ink">CNP Assurances · 2026</dd>
                 </dl>
 
-                {/* Contact links — animated from right */}
                 <m.ul
                   variants={listVariants}
                   initial="hidden"
                   animate="visible"
-                  className="flex flex-col gap-3 sm:ml-auto sm:items-end"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 border-t border-[var(--line)] pt-6"
                 >
                   {contactLinks.map(({ icon: Icon, label, href }) => (
-                    <m.li key={href} variants={itemVariants}>
+                    <m.li key={href} variants={itemVariants} className="min-w-0">
                       <a
                         href={href}
                         target={href.startsWith('http') ? '_blank' : undefined}
                         rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="group inline-flex items-center gap-2.5 font-mono text-[11px] text-ink-3 hover:text-accent transition-colors duration-200"
+                        className="group inline-flex max-w-full items-center gap-3 font-mono text-[12px] text-ink-2 hover:text-accent transition-colors duration-200"
                       >
-                        <span className="hidden sm:block text-right leading-none">{label}</span>
-                        <span className="sm:hidden leading-none">{label}</span>
                         <span className="shrink-0 w-7 h-7 rounded-full border border-[var(--line)] grid place-items-center group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink transition-all duration-200">
                           <Icon size={12} />
                         </span>
+                        <span className="truncate">{label}</span>
                       </a>
                     </m.li>
                   ))}
@@ -133,9 +157,16 @@ export function Hero() {
           {/* Right — photo card */}
           <m.div
             ref={photoRef}
-            style={{ y: photoY }}
-            className="relative aspect-[3/4] w-full max-w-[380px] ml-auto rounded-card overflow-hidden"
+            style={{ y: photoY, perspective: 1000 }}
+            className="relative aspect-[3/4] w-full max-w-[380px] ml-auto md:self-start md:-mt-10"
+            onPointerMove={onPointerMove}
+            onPointerEnter={onPointerEnter}
+            onPointerLeave={onPointerLeave}
           >
+            <m.div
+              className="relative h-full w-full"
+              style={{ rotateX, rotateY, scale, transformStyle: 'preserve-3d' }}
+            >
             <div
               className="absolute inset-0"
               style={{
@@ -145,9 +176,26 @@ export function Hero() {
                 borderRadius: 'var(--radius)',
               }}
             />
+            {/* portrait */}
+            <img
+              src="/images/profile.jpg"
+              alt="Portrait de Melchior Obame"
+              width={740}
+              height={740}
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              style={{ borderRadius: 'var(--radius)' }}
+            />
+            {/* glare */}
+            <m.div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ background: glare, borderRadius: 'var(--radius)', mixBlendMode: 'soft-light' }}
+            />
             {/* sticker */}
             <div
-              className="absolute -top-[22px] -right-[22px] w-[110px] h-[110px] rounded-full bg-accent text-accent-ink grid place-items-center font-mono text-[10px] tracking-[0.12em] text-center p-3"
+              className="absolute z-20 -top-[22px] -right-[22px] w-[110px] h-[110px] rounded-full bg-accent text-accent-ink grid place-items-center font-mono text-[10px] tracking-[0.12em] text-center p-3"
               style={{
                 transform: 'rotate(-12deg)',
                 animation: 'spin 20s linear infinite',
@@ -167,18 +215,7 @@ export function Hero() {
               <span className="relative z-10">★</span>
             </div>
 
-            {/* placeholder */}
-            <div
-              className="absolute inset-0 flex items-end justify-center pb-6"
-              style={{
-                backgroundImage:
-                  'repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,0,0,0.04) 14px 15px)',
-              }}
-            >
-              <span className="font-mono text-[11px] text-ink-2 bg-[var(--bg)] px-2.5 py-1 rounded">
-                // portrait — glisse une photo
-              </span>
-            </div>
+            </m.div>
           </m.div>
         </div>
       </div>
