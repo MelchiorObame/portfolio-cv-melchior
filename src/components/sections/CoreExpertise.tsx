@@ -86,8 +86,8 @@ export function CoreExpertise() {
           {expertise.map(({ title, desc, icon: Icon }, i) => (
             <li key={title} className="flex">
               <RevealWrapper delay={(i % 4) * 0.08} className="flex w-full">
-                <article className="group flex w-full flex-col gap-4 rounded-[var(--radius)] border border-[var(--line)] bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-ink">
+                <article className="flex w-full flex-col gap-4 rounded-[var(--radius)] border border-[var(--line)] bg-card p-6 ">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] text-accent">
                     <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <h3 className="font-display italic text-[24px] leading-[1.15] font-normal">

@@ -10,6 +10,7 @@ const About        = lazy(() => import('./components/sections/About').then(m => 
 const CoreExpertise = lazy(() => import('./components/sections/CoreExpertise').then(m => ({ default: m.CoreExpertise })))
 const Experience   = lazy(() => import('./components/sections/Experience').then(m => ({ default: m.Experience })))
 const Projects     = lazy(() => import('./components/sections/Projects').then(m => ({ default: m.Projects })))
+const MelLabs = lazy(() => import('./components/sections/MelLabs').then(m => ({ default: m.MelLabs })))
 const Skills       = lazy(() => import('./components/sections/Skills').then(m => ({ default: m.Skills })))
 const Education    = lazy(() => import('./components/sections/Education').then(m => ({ default: m.Education })))
 const Certifications = lazy(() => import('./components/sections/Certifications').then(m => ({ default: m.Certifications })))
@@ -31,6 +32,7 @@ export default function App() {
           <CoreExpertise />
           <Experience />
           <Projects />
+          <MelLabs />
           <Skills />
           <Education />
           <Certifications />

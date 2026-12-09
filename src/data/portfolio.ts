@@ -41,15 +41,23 @@ export const experience: Experience[] = [
     children: [
       {
         id: 'cnp',
-        period: 'mars 2026 — present',
-        duration: '3 mois',
+        period: 'mars 2026 — présent',
+        duration: '10 mois',
         company: 'CNP Assurances',
         logo: 'https://assets.cybervadis.com/strapi/assets/CNP_FINAL_9e4ab63e8e.png',
         role: 'AI / ML / MLOps Engineer',
         via: null,
         location: 'Paris · Hybride',
-        desc: "MLOps en environnement réglementé (assurance). Industrialisation de pipelines ML et de cas d'usage GenAI sur des données sensibles.",
-        tags: ['AWS SageMaker', 'Snowflake', 'AWS Bedrock', 'MLOps', 'GenAI'],
+        desc: "Améliorer avec l'IA : MLOps, AWS SageMaker AI, Bedrock et GenAI en environnement réglementé (assurance).",
+        bullets: [
+          'Déploiement de LLM dans des Compute Pools Snowflake.',
+          "Optimisation de l'inférence LLM (vLLM, …).",
+          'Mise en place d\'une plateforme Streamlit pour les Data Scientists.',
+          'Mise en place du MLOps et du monitoring pour les modèles IA.',
+          'Mise à disposition des modèles Bedrock aux Data Scientists.',
+          'Mise en place de bonnes pratiques de code et déploiement via Azure DevOps.',
+        ],
+        tags: ['Snowflake', 'AWS Bedrock', 'AWS SageMaker AI', 'vLLM', 'Streamlit', 'Azure DevOps', 'MLOps', 'GenAI'],
       },
       {
         id: 'ubisoft',

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { m, useScroll, useTransform } from 'framer-motion'
-import { FiMail, FiPhone, FiLinkedin } from 'react-icons/fi'
+import { FiMail, FiPhone, FiLinkedin, FiExternalLink } from 'react-icons/fi'
 import { StatusPill } from '../ui/StatusPill'
 import { RevealWrapper } from '../ui/RevealWrapper'
 import { marqueeItems } from '../../data/portfolio'
@@ -9,6 +9,7 @@ const contactLinks = [
   { icon: FiPhone,    label: '+33 6 29 18 81 11', href: 'tel:+33629188111' },
   { icon: FiMail,     label: 'obamemelchior@gmail.com', href: 'mailto:obamemelchior@gmail.com' },
   { icon: FiLinkedin, label: 'linkedin/melchior-obame', href: 'https://www.linkedin.com/in/melchior-obame' },
+  { icon: FiExternalLink, label: 'mellabs-ai-learning.vercel.app', href: 'https://mellabs-ai-learning.vercel.app/' },
 ]
 
 const listVariants = {
