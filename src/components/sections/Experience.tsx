@@ -5,15 +5,9 @@ import { Eyebrow } from '../ui/Eyebrow'
 import { experience } from '../../data/portfolio'
 import type { Experience as ExperienceType } from '../../types/portfolio'
 
-function CompanyLogo({ logo, company }: { logo?: string; company: string }) {
+function CompanyLogo({ logo, company, className }: { logo?: string; company: string; className: string }) {
   if (!logo) return null
-  return (
-    <img
-      src={logo}
-      alt={company}
-      className="xp-logo h-7 w-auto max-w-[80px] object-contain"
-    />
-  )
+  return <img src={logo} alt={company} loading="lazy" className={`object-contain object-left ${className}`} />
 }
 
 function SubEntry({ job, isLast }: { job: ExperienceType; isLast: boolean }) {
@@ -34,15 +28,13 @@ function SubEntry({ job, isLast }: { job: ExperienceType; isLast: boolean }) {
           {job.period}
           <br />
           <span className="text-ink-3">{job.duration}</span>
+          <CompanyLogo logo={job.logo} company={job.company} className="mt-3 h-auto max-h-20 w-[110px]" />
         </div>
 
         <div>
-          <div className="flex items-center gap-3 mb-1">
-            <CompanyLogo logo={job.logo} company={job.company} />
-            <h4 className="font-display italic text-[clamp(20px,2vw,28px)] leading-none tracking-[-0.015em]">
-              {job.company}
-            </h4>
-          </div>
+          <h4 className="font-display italic text-[clamp(20px,2vw,28px)] leading-none tracking-[-0.015em] mb-1">
+            {job.company}
+          </h4>
           <div className="text-xs text-ink-3 font-mono mb-2.5">
             {job.role}
             {job.via && <span className="opacity-60"> · {job.via}</span>}
@@ -87,17 +79,15 @@ function TopEntry({ job, isFirst }: { job: ExperienceType; isFirst: boolean }) {
             {job.period}
             <br />
             <span>{job.duration}</span>
+            <CompanyLogo logo={job.logo} company={job.company} className="mt-4 h-auto max-h-24 w-[140px]" />
           </div>
 
           <div>
             {/* Company header */}
-            <div className="flex items-center gap-4 mb-1.5">
-              <CompanyLogo logo={job.logo} company={job.company} />
-              <h3 className="font-display italic text-[clamp(28px,3vw,44px)] leading-[1.05] tracking-[-0.015em]">
-                <span className="text-ink-3 not-italic font-sans font-normal text-[0.7em] mr-1.5">@</span>
-                {job.company}
-              </h3>
-            </div>
+            <h3 className="font-display italic text-[clamp(28px,3vw,44px)] leading-[1.05] tracking-[-0.015em] mb-1.5">
+              <span className="text-ink-3 not-italic font-sans font-normal text-[0.7em] mr-1.5">@</span>
+              {job.company}
+            </h3>
 
             <div className="text-xs text-ink-2 mb-3.5 font-mono tracking-[0.03em]">
               {job.role}
