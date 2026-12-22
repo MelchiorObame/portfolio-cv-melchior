@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://melchiorobame.com/sitemap.xml
+Sitemap: https://portfolio-cv-melchior.vercel.app/sitemap.xml
